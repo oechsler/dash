@@ -108,12 +108,16 @@ func main() {
 		if certFile != "" && keyFile != "" {
 			log.Printf("server listening on %s (TLS)", addr)
 			err = fiberApp.Listen(addr, fiber.ListenConfig{
-				CertFile:    certFile,
-				CertKeyFile: keyFile,
+				ListenerNetwork: fiber.NetworkTCP,
+				CertFile:        certFile,
+				CertKeyFile:     keyFile,
 			})
 		} else {
 			log.Printf("server listening on %s", addr)
-			err = fiberApp.Listen(addr)
+			// Fiber defaults to tcp4; tcp allows dual-stack Pod endpoints.
+			err = fiberApp.Listen(addr, fiber.ListenConfig{
+				ListenerNetwork: fiber.NetworkTCP,
+			})
 		}
 		if err != nil {
 			log.Printf("server error: %v\n", err)
