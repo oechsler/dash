@@ -24,6 +24,7 @@ jobs:
       - name: Build & push
         run: |
           docker build \
+            --platform linux/amd64 \
             --file docker/Dockerfile \
             --build-arg VERSION=${{ steps.info.outputs.version }} \
             --build-arg COMMIT=${{ steps.info.outputs.commit }} \
@@ -32,5 +33,5 @@ jobs:
             --tag git.at.oechsler.it/samuel/dash:${{ github.ref_name }} \
             --tag git.at.oechsler.it/samuel/dash:latest \
             .
-          docker push git.at.oechsler.it/samuel/dash:${{ github.ref_name }}
-          docker push git.at.oechsler.it/samuel/dash:latest
+          docker push --platform linux/amd64 git.at.oechsler.it/samuel/dash:${{ github.ref_name }}
+          docker push --platform linux/amd64 git.at.oechsler.it/samuel/dash:latest
