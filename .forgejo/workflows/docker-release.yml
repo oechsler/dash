@@ -33,5 +33,5 @@ jobs:
             --tag git.at.oechsler.it/samuel/dash:${{ github.ref_name }} \
             --tag git.at.oechsler.it/samuel/dash:latest \
             .
-          docker push --platform linux/amd64 git.at.oechsler.it/samuel/dash:${{ github.ref_name }}
-          docker push --platform linux/amd64 git.at.oechsler.it/samuel/dash:latest
+          docker push git.at.oechsler.it/samuel/dash:${{ github.ref_name }}
+          docker push git.at.oechsler.it/samuel/dash:latest
